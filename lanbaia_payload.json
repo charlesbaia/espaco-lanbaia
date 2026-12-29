@@ -1,0 +1,508 @@
+{
+  "atualizado_em": "28/12/2026 22:08:54",
+  "atualizado": "2026-12-28T22:08:54.465710",
+  "total_conectados": 2,
+  "sessoes": [
+    {
+      "usuario": "ytinho",
+      "login": "ytinho",
+      "nome": "ytinho",
+      "maquina": "PC02",
+      "estacao": "PC02",
+      "tempo": "10:56:12",
+      "tempo_restante": "10:56:12"
+    },
+    {
+      "usuario": "VIP",
+      "login": "VIP",
+      "nome": "VIP",
+      "maquina": "PC03",
+      "estacao": "PC03",
+      "tempo": "-02:46:12",
+      "tempo_restante": "-02:46:12"
+    }
+  ],
+  "maquinas": [
+    {
+      "nome": "PC01",
+      "maquina": "PC01",
+      "status": "livre"
+    },
+    {
+      "nome": "PC02",
+      "maquina": "PC02",
+      "status": "ocupado"
+    },
+    {
+      "nome": "PC03",
+      "maquina": "PC03",
+      "status": "ocupado"
+    },
+    {
+      "nome": "PC04",
+      "maquina": "PC04",
+      "status": "livre"
+    },
+    {
+      "nome": "PC05",
+      "maquina": "PC05",
+      "status": "livre"
+    },
+    {
+      "nome": "PC06",
+      "maquina": "PC06",
+      "status": "livre"
+    },
+    {
+      "nome": "PC07",
+      "maquina": "PC07",
+      "status": "livre"
+    }
+  ],
+  "ranking": [
+    {
+      "login": "guaxi",
+      "usuario": "guaxi",
+      "valor": 170.0,
+      "gasto": 170.0
+    },
+    {
+      "login": "tarzan",
+      "usuario": "tarzan",
+      "valor": 124.5,
+      "gasto": 124.5
+    },
+    {
+      "login": "gustavo",
+      "usuario": "gustavo",
+      "valor": 110.0,
+      "gasto": 110.0
+    },
+    {
+      "login": "biel1",
+      "usuario": "biel1",
+      "valor": 51.0,
+      "gasto": 51.0
+    },
+    {
+      "login": "batista",
+      "usuario": "batista",
+      "valor": 51.0,
+      "gasto": 51.0
+    },
+    {
+      "login": "mh",
+      "usuario": "mh",
+      "valor": 46.0,
+      "gasto": 46.0
+    },
+    {
+      "login": "ruan123",
+      "usuario": "ruan123",
+      "valor": 43.0,
+      "gasto": 43.0
+    },
+    {
+      "login": "safadao",
+      "usuario": "safadao",
+      "valor": 38.54,
+      "gasto": 38.54
+    },
+    {
+      "login": "2r",
+      "usuario": "2r",
+      "valor": 35.0,
+      "gasto": 35.0
+    },
+    {
+      "login": "gui1",
+      "usuario": "gui1",
+      "valor": 33.0,
+      "gasto": 33.0
+    },
+    {
+      "login": "geovann",
+      "usuario": "geovann",
+      "valor": 31.5,
+      "gasto": 31.5
+    },
+    {
+      "login": "miguel",
+      "usuario": "miguel",
+      "valor": 30.0,
+      "gasto": 30.0
+    },
+    {
+      "login": "jvgamess",
+      "usuario": "jvgamess",
+      "valor": 22.0,
+      "gasto": 22.0
+    },
+    {
+      "login": "ytinho",
+      "usuario": "ytinho",
+      "valor": 21.0,
+      "gasto": 21.0
+    },
+    {
+      "login": "gamba",
+      "usuario": "gamba",
+      "valor": 18.0,
+      "gasto": 18.0
+    },
+    {
+      "login": "bernado",
+      "usuario": "bernado",
+      "valor": 16.0,
+      "gasto": 16.0
+    },
+    {
+      "login": "nicolas12",
+      "usuario": "nicolas12",
+      "valor": 13.0,
+      "gasto": 13.0
+    },
+    {
+      "login": "miguel4",
+      "usuario": "miguel4",
+      "valor": 12.0,
+      "gasto": 12.0
+    },
+    {
+      "login": "h1",
+      "usuario": "h1",
+      "valor": 10.0,
+      "gasto": 10.0
+    },
+    {
+      "login": "nam",
+      "usuario": "nam",
+      "valor": 10.0,
+      "gasto": 10.0
+    },
+    {
+      "login": "samuel12",
+      "usuario": "samuel12",
+      "valor": 9.0,
+      "gasto": 9.0
+    },
+    {
+      "login": "yuki",
+      "usuario": "yuki",
+      "valor": 6.0,
+      "gasto": 6.0
+    },
+    {
+      "login": "leleu",
+      "usuario": "leleu",
+      "valor": 5.0,
+      "gasto": 5.0
+    },
+    {
+      "login": "miguel2",
+      "usuario": "miguel2",
+      "valor": 5.0,
+      "gasto": 5.0
+    },
+    {
+      "login": "emanuel",
+      "usuario": "emanuel",
+      "valor": 3.0,
+      "gasto": 3.0
+    }
+  ],
+  "cadastro": [
+    {
+      "login": "2r",
+      "nome": "2r",
+      "saldo": 90.0,
+      "previsao": "30:00:00"
+    },
+    {
+      "login": "Admin",
+      "nome": "Admin",
+      "saldo": 0.0,
+      "previsao": "00:00:00"
+    },
+    {
+      "login": "NONO",
+      "nome": "NONO",
+      "saldo": 4.0,
+      "previsao": "01:20:00"
+    },
+    {
+      "login": "VIP",
+      "nome": "VIP",
+      "saldo": 295.45,
+      "previsao": "98:29:00"
+    },
+    {
+      "login": "batista",
+      "nome": "batista",
+      "saldo": 111.0,
+      "previsao": "37:00:00"
+    },
+    {
+      "login": "bernado",
+      "nome": "bernado",
+      "saldo": 16.0,
+      "previsao": "05:20:00"
+    },
+    {
+      "login": "biel1",
+      "nome": "biel1",
+      "saldo": 51.0,
+      "previsao": "17:00:00"
+    },
+    {
+      "login": "connect+01",
+      "nome": "connect+01",
+      "saldo": 0.0,
+      "previsao": "00:00:00"
+    },
+    {
+      "login": "connect+02",
+      "nome": "connect+02",
+      "saldo": 0.0,
+      "previsao": "00:00:00"
+    },
+    {
+      "login": "connect+03",
+      "nome": "connect+03",
+      "saldo": 0.0,
+      "previsao": "00:00:00"
+    },
+    {
+      "login": "connect+04",
+      "nome": "connect+04",
+      "saldo": 0.0,
+      "previsao": "00:00:00"
+    },
+    {
+      "login": "emanuel",
+      "nome": "emanuel",
+      "saldo": 3.0,
+      "previsao": "01:00:00"
+    },
+    {
+      "login": "fun02",
+      "nome": "fun02",
+      "saldo": 14.86,
+      "previsao": "04:57:12"
+    },
+    {
+      "login": "gamba",
+      "nome": "gamba",
+      "saldo": 18.0,
+      "previsao": "06:00:00"
+    },
+    {
+      "login": "geovann",
+      "nome": "geovann",
+      "saldo": 60.5,
+      "previsao": "20:10:00"
+    },
+    {
+      "login": "guaxi",
+      "nome": "guaxi",
+      "saldo": 289.4,
+      "previsao": "96:27:59"
+    },
+    {
+      "login": "gui1",
+      "nome": "gui1",
+      "saldo": 48.0,
+      "previsao": "16:00:00"
+    },
+    {
+      "login": "gustavo",
+      "nome": "gustavo",
+      "saldo": 164.0,
+      "previsao": "54:40:00"
+    },
+    {
+      "login": "h1",
+      "nome": "h1",
+      "saldo": 45.0,
+      "previsao": "15:00:00"
+    },
+    {
+      "login": "jvgamess",
+      "nome": "jvgamess",
+      "saldo": 22.0,
+      "previsao": "07:20:00"
+    },
+    {
+      "login": "leleu",
+      "nome": "leleu",
+      "saldo": 15.0,
+      "previsao": "05:00:00"
+    },
+    {
+      "login": "lucas1",
+      "nome": "lucas1",
+      "saldo": 10.0,
+      "previsao": "03:20:00"
+    },
+    {
+      "login": "magrin",
+      "nome": "magrin",
+      "saldo": 19.0,
+      "previsao": "06:20:00"
+    },
+    {
+      "login": "mh",
+      "nome": "mh",
+      "saldo": 46.0,
+      "previsao": "15:20:00"
+    },
+    {
+      "login": "miguel",
+      "nome": "miguel",
+      "saldo": 111.0,
+      "previsao": "37:00:00"
+    },
+    {
+      "login": "miguel2",
+      "nome": "miguel2",
+      "saldo": 5.0,
+      "previsao": "01:40:00"
+    },
+    {
+      "login": "miguel4",
+      "nome": "miguel4",
+      "saldo": 16.0,
+      "previsao": "05:20:00"
+    },
+    {
+      "login": "nam",
+      "nome": "nam",
+      "saldo": 20.0,
+      "previsao": "06:40:00"
+    },
+    {
+      "login": "negobello",
+      "nome": "negobello",
+      "saldo": 3.0,
+      "previsao": "01:00:00"
+    },
+    {
+      "login": "nicolas12",
+      "nome": "nicolas12",
+      "saldo": 13.0,
+      "previsao": "04:19:59"
+    },
+    {
+      "login": "novin",
+      "nome": "novin",
+      "saldo": 90.0,
+      "previsao": "30:00:00"
+    },
+    {
+      "login": "pires123",
+      "nome": "pires123",
+      "saldo": 137.43,
+      "previsao": "45:48:36"
+    },
+    {
+      "login": "ruan123",
+      "nome": "ruan123",
+      "saldo": 83.0,
+      "previsao": "27:40:00"
+    },
+    {
+      "login": "safadao",
+      "nome": "safadao",
+      "saldo": 55.54,
+      "previsao": "18:30:48"
+    },
+    {
+      "login": "samuel12",
+      "nome": "samuel12",
+      "saldo": 9.0,
+      "previsao": "03:00:00"
+    },
+    {
+      "login": "samuel2",
+      "nome": "samuel2",
+      "saldo": 20.0,
+      "previsao": "06:40:00"
+    },
+    {
+      "login": "tarzan",
+      "nome": "tarzan",
+      "saldo": 184.5,
+      "previsao": "61:30:00"
+    },
+    {
+      "login": "teste",
+      "nome": "teste",
+      "saldo": 20.0,
+      "previsao": "06:40:00"
+    },
+    {
+      "login": "teteu",
+      "nome": "teteu",
+      "saldo": 34.0,
+      "previsao": "11:20:00"
+    },
+    {
+      "login": "ytinho",
+      "nome": "ytinho",
+      "saldo": 191.0,
+      "previsao": "63:40:00"
+    },
+    {
+      "login": "yuki",
+      "nome": "yuki",
+      "saldo": 6.0,
+      "previsao": "02:00:00"
+    }
+  ],
+  "todos_usuarios": [
+    "2r",
+    "Admin",
+    "NONO",
+    "VIP",
+    "batista",
+    "bernado",
+    "biel1",
+    "connect+01",
+    "connect+02",
+    "connect+03",
+    "connect+04",
+    "emanuel",
+    "fun02",
+    "gamba",
+    "geovann",
+    "guaxi",
+    "gui1",
+    "gustavo",
+    "h1",
+    "jvgamess",
+    "leleu",
+    "lucas1",
+    "magrin",
+    "mh",
+    "miguel",
+    "miguel2",
+    "miguel4",
+    "nam",
+    "negobello",
+    "nicolas12",
+    "novin",
+    "pires123",
+    "ruan123",
+    "safadao",
+    "samuel12",
+    "samuel2",
+    "tarzan",
+    "teste",
+    "teteu",
+    "ytinho",
+    "yuki"
+  ],
+  "bloqueados": [],
+  "bloqueios_manuais": {},
+  "origem_sessoes": "SESSAOCLI"
+}
