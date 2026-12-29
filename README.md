@@ -1,30 +1,20 @@
 # Espaço Lanbaia dashboard
 
-The GitHub Pages site is a public static shell. Customer and session data must
-only be stored in Cloudflare KV and served through the authenticated Worker.
-Never commit a populated `dados.json`, database credentials, or API tokens.
+The GitHub Pages dashboard reads `dados.json` from this public repository.
+Anyone on the internet can view the file and the customer/session information
+inside it. Do not upload real customer data unless you have permission to make
+all included names, logins, balances, and active sessions public.
 
-## Cloudflare Worker setup
+## Publish an update
 
-1. In the `lanbaia-api` Worker editor, replace the Hello World source with
-   [`worker.js`](worker.js), then save and deploy.
-2. In Worker settings, bind the `Lanbaia-Dados` KV namespace as `DADOS` in
-   Production.
-3. Add these as **secrets**, not plain-text variables:
-   - `PANEL_PASSWORD`: a unique password with at least 24 characters.
-   - `INGEST_TOKEN`: a separate, randomly generated secret token.
-4. The dashboard authenticates with `POST /api/login`, reads protected data
-   from `GET /api/data`, and the local VSCyber sync client will send updates to
-   `POST /api/sync` with `Authorization: Bearer <INGEST_TOKEN>`.
+1. Run the local VSCyber sync program to create
+   `C:\CLIENTES\lanbaia_payload.json`.
+2. In Command Prompt, make a copy named `dados.json`:
+   `copy /Y C:\CLIENTES\lanbaia_payload.json C:\CLIENTES\dados.json`
+3. Open this repository on GitHub and choose **Add file → Upload files**.
+   Upload `C:\CLIENTES\dados.json` to the repository root, replacing the
+   previous `dados.json`, then commit the change to `main`.
+4. GitHub Pages deploys the update. Refresh the dashboard after deployment.
 
-The browser keeps its short-lived session token in memory only. Users must log
-in again after refreshing the page. The API accepts browser requests only from
-the GitHub Pages origin configured in `worker.js`.
-
-## Data sync
-
-The Worker and KV namespace do not read the VSCyber database by themselves.
-A separate local sync program still needs to read the Firebird database in
-read-only mode and send the dashboard JSON to the Worker. Do not send customer
-records until the sync program has been reviewed and the panel password is
-configured. Do not put Firebird credentials in this public repository.
+This public static mode does not use the Cloudflare Worker, KV, `PANEL_PASSWORD`,
+or `INGEST_TOKEN`. Never upload database credentials, passwords, or API tokens.

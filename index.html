@@ -83,18 +83,6 @@
     font-size: 22px; font-weight: 800; color: #fff;
     font-variant-numeric: tabular-nums;
   }
-  .login-panel { max-width: 440px; margin: 24px auto; padding: 18px; }
-  .login-panel h2 { color: var(--cyan); font-size: 18px; margin-bottom: 8px; }
-  .login-panel p { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
-  .login-panel label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
-  .login-panel input {
-    width: 100%; padding: 10px 12px; border-radius: 10px;
-    border: 1px solid rgba(0,212,255,.25); background: #0a1324;
-    color: var(--text); font-size: 14px;
-  }
-  .login-panel .btn { width: 100%; margin-top: 12px; }
-  #login-msg { margin-top: 10px; color: var(--red); }
-  #workspace[hidden], #hero-actions[hidden], #btn-sair[hidden] { display: none; }
   .workspace {
     max-width: 1200px; margin: 14px auto 28px; padding: 0 16px;
     display: grid; grid-template-columns: 1.05fr 1.35fr .9fr; gap: 12px;
@@ -168,7 +156,7 @@
       <div class="brand">Espaço Lanbaia</div>
       <h1>Mundo dos <span>Games</span></h1>
       <p>Computadores · Vídeo games · Fliperama · Lanches</p>
-      <div class="hero-actions" id="hero-actions" hidden>
+      <div class="hero-actions" id="hero-actions">
         <button class="btn btn-primary" onclick="document.getElementById('busca').focus()">Buscar clientes</button>
         <button class="btn btn-ghost" onclick="document.getElementById('painel-sessoes').scrollIntoView({behavior:'smooth'})">Controle de sessões</button>
       </div>
@@ -176,25 +164,14 @@
   </header>
 
   <div class="status-bar">
-    <div id="info">Painel protegido — faça login para continuar.</div>
+    <div id="info">Carregando dados públicos...</div>
     <div style="display:flex;align-items:center;gap:12px;">
       <div class="hora" id="hora">--:--:--</div>
-      <button class="btn btn-ghost" id="btn-sair" type="button" hidden>Sair</button>
+      <button class="btn btn-ghost" id="btn-atualizar" type="button">Atualizar</button>
     </div>
   </div>
 
-  <section class="panel login-panel" id="login-panel">
-    <h2>Acesso ao painel</h2>
-    <p>Entre com a senha do painel para consultar os dados do VSCyber.</p>
-    <form id="login-form">
-      <label for="panel-password">Senha do painel</label>
-      <input id="panel-password" type="password" autocomplete="current-password" required>
-      <button class="btn btn-primary" type="submit">Entrar</button>
-      <p id="login-msg" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-  <main class="workspace" id="workspace" hidden>
+  <main class="workspace" id="workspace">
     <div class="stack">
       <section class="panel" id="painel-sessoes">
         <div class="panel-h">
@@ -280,9 +257,8 @@
   </main>
 
 <script>
-const API_URL = "https://lanbaia-api.lanbaia2023.workers.dev/api";
+const DATA_URL = "./dados.json";
 const TARIFA = 3.0;
-let sessionToken = null;
 
 let estado = {
   sessoes: [], maquinas: [], ranking: [], cadastro: [], bloqueados: [], logs: []
@@ -569,63 +545,19 @@ function tick() {
 }
 
 async function puxarDados() {
-  if (!sessionToken) return;
   try {
-    const res = await fetch(API_URL + "/data", {
-      headers: { "Authorization": "Bearer " + sessionToken },
-      cache: "no-store"
-    });
-    if (res.status === 401) {
-      sairDoPainel("Sessão expirada. Entre novamente.");
-      return;
-    }
+    const res = await fetch(DATA_URL + "?v=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const rec = await res.json();
     estado = normalizar(rec);
     renderTudo();
-    setInfo("Online · VSCyber · " + (estado.atualizado_em || agoraHora()), "ok");
+    setInfo("Online · Dados públicos · VSCyber · " + (estado.atualizado_em || agoraHora()), "ok");
   } catch (e) {
-    setInfo("Não foi possível carregar os dados (" + e.message + ").", "err");
+    setInfo("Não foi possível carregar os dados (" + e.message + "). Publique dados.json no GitHub.", "err");
   }
 }
 
-function sairDoPainel(mensagem) {
-  sessionToken = null;
-  estado = { sessoes: [], maquinas: [], ranking: [], cadastro: [], bloqueados: [], logs: [] };
-  renderTudo();
-  document.getElementById("workspace").hidden = true;
-  document.getElementById("hero-actions").hidden = true;
-  document.getElementById("btn-sair").hidden = true;
-  document.getElementById("login-panel").hidden = false;
-  document.getElementById("panel-password").value = "";
-  document.getElementById("login-msg").textContent = mensagem || "";
-  setInfo("Painel protegido — faça login para continuar.");
-}
-
-document.getElementById("login-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  const msg = document.getElementById("login-msg");
-  msg.textContent = "Verificando acesso...";
-  try {
-    const res = await fetch(API_URL + "/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: document.getElementById("panel-password").value })
-    });
-    const result = await res.json();
-    if (!res.ok) throw new Error(result.error || ("HTTP " + res.status));
-    sessionToken = result.token;
-    document.getElementById("login-panel").hidden = true;
-    document.getElementById("workspace").hidden = false;
-    document.getElementById("hero-actions").hidden = false;
-    document.getElementById("btn-sair").hidden = false;
-    msg.textContent = "";
-    await puxarDados();
-  } catch (e) {
-    msg.textContent = "Não foi possível entrar: " + e.message;
-  }
-});
-document.getElementById("btn-sair").addEventListener("click", () => sairDoPainel());
+document.getElementById("btn-atualizar").addEventListener("click", puxarDados);
 
 function gerarPix() {
   const login = document.getElementById("pix-login").value;
@@ -644,6 +576,7 @@ function gerarPix() {
 document.getElementById("hora").textContent = agoraHora();
 setInterval(tick, 1000);
 setInterval(puxarDados, 60000);
+puxarDados();
 </script>
 </body>
 </html>
