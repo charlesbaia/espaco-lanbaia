@@ -258,7 +258,6 @@
 
 <script>
 const DATA_URL = "./dados.json";
-const TARIFA = 3.0;
 
 let estado = {
   sessoes: [], maquinas: [], ranking: [], cadastro: [], bloqueados: [], logs: []
@@ -455,16 +454,11 @@ function filtrarClientes() {
   vazio.style.display = "none";
   lista.slice(0, 250).forEach(u => {
     const saldo = money(u.saldo);
-    let prev = u.previsao;
-    if (!prev && u.saldo != null) {
-      const sec = Math.floor((Number(u.saldo)/TARIFA)*3600);
-      prev = formatTempo(sec);
-    }
     tb.innerHTML += `<tr>
       <td>${esc(u.login)}</td>
       <td>${esc(u.nome||u.login)}</td>
       <td>${esc(saldo)}</td>
-      <td class="tempo">${esc(prev||"—")}</td>
+      <td class="tempo">${esc(u.previsao||"—")}</td>
     </tr>`;
   });
   document.getElementById("rodape-clientes").textContent = "Total: " + lista.length;

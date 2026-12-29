@@ -18,3 +18,6 @@ all included names, logins, balances, and active sessions public.
 
 This public static mode does not use the Cloudflare Worker, KV, `PANEL_PASSWORD`,
 or `INGEST_TOKEN`. Never upload database credentials, passwords, or API tokens.
+The dashboard displays each balance and time prediction from `dados.json` as
+provided by the local sync program; it does not estimate time using one
+universal hourly rate.
